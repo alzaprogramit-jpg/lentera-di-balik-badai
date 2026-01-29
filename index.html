@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lentera di Balik Badai - Novel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'rain': 'rain 1.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        rain: {
+                            '0%': { transform: 'translateY(-100vh)' },
+                            '100%': { transform: 'translateY(100vh)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .rain-bg {
+            background-image: url('https://picsum.photos/seed/rainwindow/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .rain-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(16, 24, 39, 0.8), rgba(16, 24, 39, 0.6));
+            z-index: 1;
+        }
+        
+        .rain-bg > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .raindrop {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.3));
+            animation: rain 1.5s linear infinite;
+        }
+        
+        .chapter-card {
+            transition: all 0.3s ease;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .lantern-glow {
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.5);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif text-amber-400">Lentera di Balik Badai</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#beranda" class="hover:text-amber-400 transition">Beranda</a>
+                <a href="#sinopsis" class="hover:text-amber-400 transition">Sinopsis</a>
+                <a href="#bab" class="hover:text-amber-400 transition">Bab</a>
+                <a href="#tentang" class="hover:text-amber-400 transition">Tentang Penulis</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 px-4 py-2">
+            <a href="#beranda" class="block py-2 hover:text-amber-400 transition">Beranda</a>
+            <a href="#sinopsis" class="block py-2 hover:text-amber-400 transition">Sinopsis</a>
+            <a href="#bab" class="block py-2 hover:text-amber-400 transition">Bab</a>
+            <a href="#tentang" class="block py-2 hover:text-amber-400 transition">Tentang Penulis</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="rain-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center z-10">
+            <h1 class="text-5xl md:text-7xl font-serif mb-6 text-white animate-float">Lentera di Balik Badai</h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto">Kisah tentang cinta yang bertahan di tengah badai kehidupan, penantian yang tak kenal lelah, dan cahaya harapan yang tak pernah padam.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#sinopsis" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 rounded-full font-medium transition transform hover:scale-105">
+                    Baca Sinopsis
+                </a>
+                <a href="#bab" class="px-8 py-3 border border-amber-500 hover:bg-amber-500/20 rounded-full font-medium transition transform hover:scale-105">
+                    Mulai Membaca
+                </a>
+            </div>
+        </div>
+        
+        <!-- Rain Effect -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="raindrop" style="left: 10%; animation-delay: 0.1s;"></div>
+            <div class="raindrop" style="left: 20%; animation-delay: 0.3s;"></div>
+            <div class="raindrop" style="left: 30%; animation-delay: 0.5s;"></div>
+            <div class="raindrop" style="left: 40%; animation-delay: 0.2s;"></div>
+            <div class="raindrop" style="left: 50%; animation-delay: 0.7s;"></div>
+            <div class="raindrop" style="left: 60%; animation-delay: 0.4s;"></div>
+            <div class="raindrop" style="left: 70%; animation-delay: 0.6s;"></div>
+            <div class="raindrop" style="left: 80%; animation-delay: 0.8s;"></div>
+            <div class="raindrop" style="left: 90%; animation-delay: 0.9s;"></div>
+        </div>
+    </section>
+
+    <!-- Synopsis Section -->
+    <section id="sinopsis" class="py-20 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-gradient">Sinopsis</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-lg p-8 border border-gray-700">
+                    <p class="text-lg leading-relaxed mb-6">
+                        Di kota ini, hujan tidak pernah hanya sekadar air yang jatuh dari langit. Bagi Fia, hujan adalah melodi rindu yang beradu dengan aspal dingin. Ia terus menunggu di halte tua, berharap motor tua berwarna hitam itu akan muncul kembali.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Tiga tahun lalu, Alza dipaksa pergi oleh keluarganya yang menentang hubungan mereka. Dengan janji untuk kembali sebagai pria yang lebih kuat, Alza meninggalkan Fia dengan luka yang dalam.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Di tengah penantian yang panjang, Fia dan Alza sama-sama berjuang dalam diam. Mampukah cinta mereka bertahan melawan badai kehidupan yang menghadang?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapters Section -->
+    <section id="bab" class="py-20 bg-gradient-to-b from-gray-800 to-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-gradient">Bab-bab dalam Novel</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Chapter 1 -->
+                <div class="chapter-card bg-gray-800/50 backdrop-blur-sm rounded-lg overflow-hidden border border-gray-700 hover:border-amber-500/50">
+                    <div class="h-48 bg-cover bg-center relative" style="background-image: url('https://picsum.photos/seed/busstop/600/400.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-2xl font-serif text-white">Bab 1</h3>
+                            <p class="text-amber-400">Gema yang Tertinggal</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Di sebuah halte tua, Fia masih menatap lurus ke arah jalanan, menunggu motor tua berwarna hitam itu muncul kembali.</p>
+                        <button class="chapter-btn px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 rounded-full text-amber-400 transition" data-chapter="1">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chapter 2 -->
+                <div class="chapter-card bg-gray-800/50 backdrop-blur-sm rounded-lg overflow-hidden border border-gray-700 hover:border-amber-500/50">
+                    <div class="h-48 bg-cover bg-center relative" style="background-image: url('https://picsum.photos/seed/tree/600/400.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-2xl font-serif text-white">Bab 2</h3>
+                            <p class="text-amber-400">Janji di Bawah Langit yang Patah</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Di bawah pohon mahoni yang meranggas, Alza memegang jemari Fia dan membuat janji yang akan mengubah segalanya.</p>
+                        <button class="chapter-btn px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 rounded-full text-amber-400 transition" data-chapter="2">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chapter 3 -->
+                <div class="chapter-card bg-gray-800/50 backdrop-blur-sm rounded-lg overflow-hidden border border-gray-700 hover:border-amber-500/50">
+                    <div class="h-48 bg-cover bg-center relative" style="background-image: url('https://picsum.photos/seed/struggle/600/400.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-2xl font-serif text-white">Bab 3</h3>
+                            <p class="text-amber-400">Perjuangan dalam Diam</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Tahun-tahun berlalu. Fia dan Alza sama-sama berjuang dalam diam, membangun kehidupan mereka masing-masing.</p>
+                        <button class="chapter-btn px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 rounded-full text-amber-400 transition" data-chapter="3">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chapter 4 -->
+                <div class="chapter-card bg-gray-800/50 backdrop-blur-sm rounded-lg overflow-hidden border border-gray-700 hover:border-amber-500/50">
+                    <div class="h-48 bg-cover bg-center relative" style="background-image: url('https://picsum.photos/seed/reunion/600/400.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-2xl font-serif text-white">Bab 4</h3>
+                            <p class="text-amber-400">Akhir dari Sebuah Penantian</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Malam itu, hujan turun lagi. Fia melihat bayangan seorang pria di bawah lampu jalan yang remang-remang.</p>
+                        <button class="chapter-btn px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 rounded-full text-amber-400 transition" data-chapter="4">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Epilogue -->
+            <div class="mt-12 max-w-5xl mx-auto">
+                <div class="bg-gradient-to-r from-amber-900/30 to-amber-700/30 backdrop-blur-sm rounded-lg overflow-hidden border border-amber-500/30">
+                    <div class="h-48 bg-cover bg-center relative" style="background-image: url('https://picsum.photos/seed/sunset/600/400.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-2xl font-serif text-white">Epilog</h3>
+                            <p class="text-amber-400">Bahagia yang Sederhana</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Di sebuah rumah kecil di tepi kota, kini hanya ada tawa. Tidak ada lagi surat ancaman, tidak ada lagi perpisahan paksa.</p>
+                        <button class="chapter-btn px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 rounded-full text-amber-400 transition" data-chapter="epilog">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter Content Modal -->
+    <div id="chapter-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden overflow-y-auto">
+        <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+            <div class="bg-gray-800 rounded-lg max-w-4xl w-full p-8 relative">
+                <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                <div id="chapter-content" class="prose prose-invert max-w-none">
+                    <!-- Chapter content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Author Section -->
+    <section id="tentang" class="py-20 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-gradient">Catatan Penulis</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-lg p-8 border border-gray-700">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-32 h-32 rounded-full overflow-hidden flex-shrink-0 lantern-glow">
+                            <img src="alam2.jpg" alt="Penulis" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="text-lg leading-relaxed text-gray-300">
+                                Novel ini adalah pengingat bahwa cinta yang benar bukan tentang ketiadaan hambatan, melainkan tentang dua orang yang memilih untuk tetap saling menggenggam saat badai datang. Semoga kisah Fia dan Alza bisa menginspirasi kita semua untuk tidak menyerah pada cinta yang sejati.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">© 2026 Lentera di Balik Badai. Dibuat dengan <i class="fas fa-heart text-red-500"></i> untuk pecinta novel.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Chapter modal
+        const modal = document.getElementById('chapter-modal');
+        const chapterContent = document.getElementById('chapter-content');
+        const closeModalBtn = document.getElementById('close-modal');
+        
+        // Chapter content data
+        const chapters = {
+            1: {
+                title: "Bab 1: Gema yang Tertinggal",
+                content: `
+                    <h3 class="text-2xl font-serif mb-4 text-amber-400">Bab 1: Gema yang Tertinggal</h3>
+                    <p class="mb-4">Di kota ini, hujan tidak pernah hanya sekadar air yang jatuh dari langit. Bagi Fia, hujan adalah melodi rindu yang beradu dengan aspal dingin. Di sebuah halte tua, ia masih sering berdiri menatap lurus ke arah jalanan, seolah-olah jika ia menunggu sedikit lebih lama lagi, motor tua berwarna hitam itu akan muncul dan pengendaranya akan memberikan senyum yang mampu menghangatkan seluruh dunianya.</p>
+                    <p class="mb-4">Alza. Nama itu bukan lagi sekadar nama. Nama itu adalah luka yang ia rawat dengan baik, sekaligus satu-satunya alasan mengapa Fia masih belajar caranya bernapas.</p>
+                    <p class="mb-4">Setiap tetes hujan yang membasahi bumi mengingatkannya pada malam terakhir mereka bersama. Malam itu juga hujan turun dengan derasnya, seolah langit ikut menangis atas perpisahan yang tak bisa dihindari. Fia masih bisa mengingat jelas bagaimana Alza memeluknya erat, seolah tak ingin melepas, namun kata-kata yang keluar dari mulutnya adalah janji perpisahan.</p>
+                    <p class="mb-4">"Aku akan kembali, Fia. Tunggu aku," bisik Alza di telinganya, di antara deru hujan dan isak tangis yang ia coba tahan.</p>
+                    <p class="mb-4">Tiga tahun telah berlalu, namun Fia masih terus menunggu. Halte tua itu menjadi saksi bisu penantiannya, menjadi tempat di mana ia merasa paling dekat dengan Alza, meski hanya dalam bayangan dan kenangan.</p>
+                `
+            },
+            2: {
+                title: "Bab 2: Janji di Bawah Langit yang Patah",
+                content: `
+                    <h3 class="text-2xl font-serif mb-4 text-amber-400">Bab 2: Janji di Bawah Langit yang Patah</h3>
+                    <p class="mb-4">Tiga tahun lalu, dunia seakan berhenti berputar. Alza, dengan sorot mata yang selalu tenang namun penuh rahasia, memegang jemari Fia di bawah pohon mahoni yang meranggas.</p>
+                    <p class="mb-4">"Fia," suara Alza serak, menahan beban yang tak sanggup ia ceritakan. "Jika suatu hari nanti dunia memaksaku pergi, berjanjilah untuk tetap menjadi cahaya. Jangan biarkan kegelapanku memadamkanmu."</p>
+                    <p class="mb-4">Fia menggeleng kuat, air matanya jatuh tepat di punggung tangan Alza. "Aku tidak butuh cahaya lain, Alza. Aku hanya butuh kamu. Kita akan hadapi ini, sejauh apa pun mereka mencoba memisahkan kita."</p>
+                    <p class="mb-4">Keluarga Alza adalah tembok tinggi yang tak tertembus. Perbedaan status sosial bukan hanya sekadar angka, tapi jurang yang sengaja digali untuk menjatuhkan mereka. Alza dipaksa pergi, dikirim ke belahan bumi lain dengan ancaman bahwa jika ia kembali, kehidupan Fia akan dihancurkan.</p>
+                    <p class="mb-4">Malam itu, di bawah pohon mahoni yang telah menyaksikan begitu banyak kenangan indah mereka, Alza mencium kening Fia untuk terakhir kalinya. "Tunggu aku, Fia. Aku akan kembali, bukan sebagai anak kecil yang tunduk pada keluargaku, tapi sebagai pria yang bisa melindungimu."</p>
+                    <p class="mb-4">Fia hanya bisa menangis dalam pelukan Alza, menyerahkan semua harapannya pada janji yang mungkin mustahil untuk dipenuhi.</p>
+                `
+            },
+            3: {
+                title: "Bab 3: Perjuangan dalam Diam",
+                content: `
+                    <h3 class="text-2xl font-serif mb-4 text-amber-400">Bab 3: Perjuangan dalam Diam</h3>
+                    <p class="mb-4">Tahun-tahun berlalu. Fia tidak pernah menyerah. Ia bekerja siang dan malam, membangun kariernya dari nol, membuktikan bahwa ia layak berdiri di mana pun ia mau. Namun, hatinya tetaplah sebuah rumah kosong yang hanya menunggu pemiliknya pulang.</p>
+                    <p class="mb-4">Setiap pagi, Fia memulai harinya dengan secangkir kopi di halte tua yang sama. Ia membuka kafenya dengan senyum ramah pada pelanggan, namun di balik senyum itu tersimpan rasa rindu yang tak pernah pudar. Kafe itu ia beri nama "Lentera", sebagai pengingat pada janji Alza agar ia tetap menjadi cahaya.</p>
+                    <p class="mb-4">Di sisi lain bumi, Alza hidup dalam "penjara emas". Ia tidak makan dengan tenang, tidak tidur dengan nyenyak. Setiap peluh yang ia teteskan saat membangun bisnisnya sendiri di negeri orang adalah demi satu tujuan: Kembali dengan kekuatan yang tak bisa lagi dipatahkan oleh siapa pun.</p>
+                    <p class="mb-4">Ia menyimpan foto usang Fia di dalam dompetnya. Setiap kali ia merasa lelah dan ingin menyerah pada tuntutan keluarganya, ia akan menatap mata Fia di foto itu dan berbisik, "Tunggu aku, sedikit lagi."</p>
+                    <p class="mb-4">Tiga tahun bukan waktu yang singkat, tapi bagi mereka yang cintanya tulus, tiga tahun hanyalah sebuah ujian. Fia dan Alza sama-sama berjuang dalam diam, membangun kekuatan mereka masing-masing, menanti saat di mana mereka bisa bersatu lagi tanpa ada yang bisa memisahkan.</p>
+                `
+            },
+            4: {
+                title: "Bab 4: Akhir dari Sebuah Penantian",
+                content: `
+                    <h3 class="text-2xl font-serif mb-4 text-amber-400">Bab 4: Akhir dari Sebuah Penantian</h3>
+                    <p class="mb-4">Malam itu, hujan turun lagi. Fia baru saja menutup kafenya ketika ia melihat bayangan seorang pria berdiri di bawah lampu jalan yang remang-remang. Postur itu, cara ia memasukkan tangan ke saku jaketnya... jantung Fia berhenti berdetak sesaat.</p>
+                    <p class="mb-4">Pria itu berbalik. Wajahnya lebih dewasa, ada gurat kelelahan namun matanya... matanya masih memiliki binar yang sama. Binar yang hanya dipersembahkan untuk Fia.</p>
+                    <p class="mb-4">"Aku sudah pulang, Fia," suara Alza bergetar. "Dan kali ini, tidak akan ada satu pun badai yang bisa membawaku pergi lagi."</p>
+                    <p class="mb-4">Fia berlari, menembus rintik hujan, dan menubruk dada bidang pria itu. Isak tangis yang selama tiga tahun ia tahan akhirnya pecah. Alza memeluknya begitu erat, seolah ingin menyatukan kembali kepingan-kepingan jiwa mereka yang sempat terserak.</p>
+                    <p class="mb-4">"Aku hampir menyerah, Alza. Hampir," bisik Fia di antara isak tangisnya.</p>
+                    <p class="mb-4">Alza mengusap air mata Fia dengan lembut. "Maafkan aku telah membuatmu menunggu terlalu lama. Tapi aku berjanji, tidak akan ada lagi perpisahan. Aku sudah membangun dunia kita sendiri, tempat di mana tidak ada yang bisa memisahkan kita."</p>
+                    <p class="mb-4">Di bawah hujan yang sama yang memisahkan mereka tiga tahun lalu, kini Fia dan Alza bersatu kembali, lebih kuat dari sebelumnya.</p>
+                `
+            },
+            epilog: {
+                title: "Epilog: Bahagia yang Sederhana",
+                content: `
+                    <h3 class="text-2xl font-serif mb-4 text-amber-400">Epilog: Bahagia yang Sederhana</h3>
+                    <p class="mb-4">Di sebuah rumah kecil di tepi kota, kini hanya ada tawa. Tidak ada lagi surat ancaman, tidak ada lagi perpisahan paksa. Alza berhasil melepaskan diri dari belenggu keluarganya dan membangun dunianya sendiri bersama Fia.</p>
+                    <p class="mb-4">Rumah itu sederhana, dengan halaman kecil yang penuh dengan bunga-bunga kesukaan Fia. Setiap pagi, Alza membangunkan istrinya dengan ciuman lembut di kening, dan setiap malam mereka menikmati senja bersama di teras depan, sambil bercerita tentang hari mereka.</p>
+                    <p class="mb-4">Kafe "Lentera" kini menjadi salah satu kafe paling populer di kota. Fia tidak lagi berdiri sendirian di halte tua menunggu, karena ia tahu bahwa setiap malam, ada seseorang yang akan menunggunya di rumah.</p>
+                    <p class="mb-4">Sambil menatap matahari terbenam, Alza mengecup kening istrinya. "Terima kasih sudah tidak menyerah padaku," bisiknya.</p>
+                    <p class="mb-4">Fia tersenyum, menyandarkan kepalanya di bahu Alza. "Karena sejauh apa pun kita berlari, hati kita selalu tahu jalan pulang, Alza."</p>
+                    <p class="mb-4">Dan di antara senja yang memerah, mereka tahu bahwa cinta mereka telah melewati badai terbesar dalam hidup mereka, dan kini mereka bisa menikmati bahagia yang sederhana namun abadi.</p>
+                `
+            }
+        };
+
+        // Open chapter modal
+        document.querySelectorAll('.chapter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const chapterId = this.getAttribute('data-chapter');
+                const chapter = chapters[chapterId];
+                
+                if (chapter) {
+                    chapterContent.innerHTML = chapter.content;
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Close modal
+        closeModalBtn.addEventListener('click', function() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
